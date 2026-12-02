@@ -4,6 +4,18 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/session-token";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // www and non-www both serve the site directly (same Hostinger CNAME target),
+  // so Google was indexing both hostnames. Force www -> apex with a permanent redirect.
+  if (request.nextUrl.hostname === "www.worldopportunitieshub.com") {
+    const url = request.nextUrl.clone();
+    url.hostname = "worldopportunitieshub.com";
+    return NextResponse.redirect(url, 301);
+  }
+
+  if (!pathname.startsWith("/admin")) {
+    return NextResponse.next();
+  }
+
   if (pathname === "/admin/login") {
     return NextResponse.next();
   }
@@ -21,5 +33,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
