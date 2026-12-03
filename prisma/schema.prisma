@@ -42,6 +42,11 @@ model Opportunity {
   salaryUnit     String? // "HOUR" | "DAY" | "WEEK" | "MONTH" | "YEAR"
   deadline      DateTime?
   coverImage    String?  @db.Text
+  // Set only when coverImage was auto-fetched from Unsplash — required by
+  // Unsplash's API guidelines (attribute photographer + Unsplash wherever
+  // the photo is shown). Left null for a manually-uploaded image.
+  coverImageCredit    String? @db.Text
+  coverImageCreditUrl String? @db.Text
   isFeatured    Boolean  @default(false)
   viewCount     Int      @default(0)
   publishedAt   DateTime?

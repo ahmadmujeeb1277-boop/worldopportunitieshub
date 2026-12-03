@@ -248,13 +248,37 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
 
       <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-3">
         <article className="lg:col-span-2">
-          <div className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-sm">
-            <CardImage
-              src={opportunity.coverImage}
-              alt={opportunity.title}
-              kind={opportunity.type}
-              iconSize={72}
-            />
+          <div className="mb-6">
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-sm">
+              <CardImage
+                src={opportunity.coverImage}
+                alt={opportunity.title}
+                kind={opportunity.type}
+                iconSize={72}
+              />
+            </div>
+            {opportunity.coverImageCredit && (
+              <p className="mt-1 text-right text-xs text-muted-foreground">
+                Photo by{" "}
+                <a
+                  href={opportunity.coverImageCreditUrl ?? "https://unsplash.com"}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="hover:underline"
+                >
+                  {opportunity.coverImageCredit}
+                </a>{" "}
+                on{" "}
+                <a
+                  href="https://unsplash.com/?utm_source=worldopportunitieshub&utm_medium=referral"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="hover:underline"
+                >
+                  Unsplash
+                </a>
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span
