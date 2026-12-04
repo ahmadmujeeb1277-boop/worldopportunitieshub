@@ -185,26 +185,34 @@ function buildStats(opportunity: {
   return [fundingStat, levelStat, deadlineStat];
 }
 
-export async function generateOpportunityCoverImage(opportunity: {
-  slug: string;
-  title: string;
-  summary: string;
-  type: string;
-  country?: string | null;
-  region: string;
-  level?: string | null;
-  organization: string;
-  fundingType: string;
-  deadline?: Date | string | null;
-  salaryValue?: number | null;
-  salaryCurrency?: string | null;
-  salaryUnit?: string | null;
-}): Promise<CoverImageResult | null> {
+export async function generateOpportunityCoverImage(
+  opportunity: {
+    slug: string;
+    title: string;
+    summary: string;
+    type: string;
+    country?: string | null;
+    region: string;
+    level?: string | null;
+    organization: string;
+    fundingType: string;
+    deadline?: Date | string | null;
+    salaryValue?: number | null;
+    salaryCurrency?: string | null;
+    salaryUnit?: string | null;
+  },
+  // Lets a caller pin a specific photo search (e.g. "NASA rocket launch")
+  // instead of the generic organization/country/type fallback chain, for
+  // opportunities where that chain picks an irrelevant generic skyline.
+  options?: { backgroundQuery?: string },
+): Promise<CoverImageResult | null> {
   const key = process.env.UNSPLASH_ACCESS_KEY;
   if (!key) return null;
 
   try {
-    const photo = await findBackgroundPhoto(opportunity, key);
+    const photo = options?.backgroundQuery
+      ? await searchUnsplash(options.backgroundQuery, key)
+      : await findBackgroundPhoto(opportunity, key);
     if (!photo) {
       console.error("generateOpportunityCoverImage: no background photo found");
       return null;
