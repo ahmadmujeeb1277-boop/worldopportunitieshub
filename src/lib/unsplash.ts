@@ -32,6 +32,16 @@ export interface CoverImageResult {
   coverImageCreditUrl: string;
 }
 
+async function search(query: string, key: string): Promise<UnsplashPhoto | null> {
+  const res = await fetch(
+    `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&orientation=landscape&per_page=1`,
+    { headers: { Authorization: `Client-ID ${key}` } },
+  );
+  if (!res.ok) return null;
+  const data = (await res.json()) as { results: UnsplashPhoto[] };
+  return data.results[0] ?? null;
+}
+
 export async function fetchOpportunityCoverImage(opportunity: {
   type: string;
   country?: string | null;
@@ -39,19 +49,14 @@ export async function fetchOpportunityCoverImage(opportunity: {
   const key = process.env.UNSPLASH_ACCESS_KEY;
   if (!key) return null;
 
-  const query = [TYPE_QUERY[opportunity.type] ?? TYPE_QUERY.other, opportunity.country]
-    .filter(Boolean)
-    .join(" ");
+  const typeQuery = TYPE_QUERY[opportunity.type] ?? TYPE_QUERY.other;
+  // A country value that isn't a plain place name (e.g. "Global (open
+  // worldwide)") can make the combined query match nothing, so fall back to
+  // the type alone rather than leaving the opportunity with no photo.
+  const query = [typeQuery, opportunity.country].filter(Boolean).join(" ");
 
   try {
-    const res = await fetch(
-      `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&orientation=landscape&per_page=1`,
-      { headers: { Authorization: `Client-ID ${key}` } },
-    );
-    if (!res.ok) return null;
-
-    const data = (await res.json()) as { results: UnsplashPhoto[] };
-    const photo = data.results[0];
+    const photo = (await search(query, key)) ?? (await search(typeQuery, key));
     if (!photo) return null;
 
     // Required by Unsplash's guidelines: tell them a photo was used.
