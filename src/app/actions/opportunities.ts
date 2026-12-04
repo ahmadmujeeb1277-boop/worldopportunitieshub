@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { makeSlug } from "@/lib/slug";
-import { fetchOpportunityCoverImage } from "@/lib/unsplash";
+import { generateOpportunityCoverImage } from "@/lib/cover-banner";
 
 const schema = z.object({
   title: z.string().trim().min(5, "Title must be at least 5 characters."),
@@ -106,7 +106,7 @@ export async function createOpportunity(
   });
 
   if (created.status === "published" && !created.coverImage) {
-    const image = await fetchOpportunityCoverImage(created);
+    const image = await generateOpportunityCoverImage(created);
     if (image) await prisma.opportunity.update({ where: { id: created.id }, data: image });
   }
 
@@ -150,7 +150,7 @@ export async function updateOpportunity(
   });
 
   if (data.status === "published" && !data.coverImage) {
-    const image = await fetchOpportunityCoverImage(data);
+    const image = await generateOpportunityCoverImage({ ...data, slug });
     if (image) await prisma.opportunity.update({ where: { id }, data: image });
   }
 
