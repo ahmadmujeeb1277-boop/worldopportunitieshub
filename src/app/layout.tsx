@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Inter, Playfair_Display } from "next/font/google";
 import { GoogleAdsense } from "@/components/google-adsense";
+import { CookieConsent } from "@/components/consent/cookie-consent";
+import { CONSENT_COOKIE_NAME, parseConsentCookie } from "@/lib/consent";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,7 +43,10 @@ export const metadata: Metadata = {
 // the "dark" Tailwind variant above keys off of.
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const cookieStore = await cookies();
+  const initialConsent = parseConsentCookie(cookieStore.get(CONSENT_COOKIE_NAME)?.value);
+
   return (
     <html
       lang="en"
@@ -49,8 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        <GoogleAdsense />
+        <GoogleAdsense initialConsent={initialConsent} />
         {children}
+        <CookieConsent initialConsent={initialConsent} />
       </body>
     </html>
   );

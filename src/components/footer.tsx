@@ -4,6 +4,7 @@ import { OPPORTUNITY_TYPES, REGIONS } from "@/lib/taxonomy";
 import { NewsletterForm } from "./newsletter-form";
 import { WhatsAppBanner } from "./whatsapp-banner";
 import { SocialBand } from "./social-buttons";
+import { CookieSettingsButton } from "./consent/cookie-settings-button";
 
 export function Footer({ counts = {} }: { counts?: Record<string, number> }) {
   return (
@@ -71,8 +72,10 @@ export function Footer({ counts = {} }: { counts?: Record<string, number> }) {
             <Link href="/contact" className="hover:text-primary">Contact</Link>
             <Link href="/disclaimer" className="hover:text-primary">Disclaimer</Link>
             <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>
+            <Link href="/cookies" className="hover:text-primary">Cookie Policy</Link>
             <Link href="/terms" className="hover:text-primary">Terms of Use</Link>
             <Link href="/sitemap-page" className="hover:text-primary">Sitemap</Link>
+            <CookieSettingsButton />
           </div>
         </div>
       </div>
