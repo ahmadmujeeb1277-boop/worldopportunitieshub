@@ -12,9 +12,14 @@ export async function proxy(request: NextRequest) {
   // is why two earlier attempts at this redirect silently never fired. The real
   // host arrives correctly in the "host" request header instead.
   if (request.headers.get("host") === "www.worldopportunitieshub.com") {
-    const url = request.nextUrl.clone();
-    url.hostname = "worldopportunitieshub.com";
-    return NextResponse.redirect(url, 301);
+    // Building this from request.nextUrl.clone() instead would carry over
+    // the internal container port (nextUrl resolves to 0.0.0.0:3000 here,
+    // not the public URL), producing a redirect to a port the outside world
+    // can't reach. Build the destination from scratch instead.
+    return NextResponse.redirect(
+      `https://worldopportunitieshub.com${pathname}${request.nextUrl.search}`,
+      301,
+    );
   }
 
   if (!pathname.startsWith("/admin")) {
