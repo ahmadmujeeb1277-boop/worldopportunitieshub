@@ -135,7 +135,12 @@ export async function updateOpportunity(
   const existing = await prisma.opportunity.findUnique({ where: { id } });
   if (!existing) return { status: "error", message: "Opportunity not found." };
 
-  const slug = existing.title === data.title ? existing.slug : makeSlug(data.title);
+  // Once a listing has been published, its slug is locked: changing the
+  // title would silently 404 the already-indexed URL (see next.config.ts's
+  // Gates Cambridge redirect, added after this happened in production).
+  // A still-unpublished draft can still have its slug regenerated freely.
+  const slug =
+    existing.publishedAt || existing.title === data.title ? existing.slug : makeSlug(data.title);
 
   await prisma.opportunity.update({
     where: { id },

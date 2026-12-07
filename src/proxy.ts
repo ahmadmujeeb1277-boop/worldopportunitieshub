@@ -4,20 +4,14 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/session-token";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // TEMPORARY: diagnosing why the www->apex redirect below doesn't fire on
-  // Hostinger. Remove this block once that's understood.
-  if (pathname === "/__host-debug") {
-    return NextResponse.json({
-      host: request.headers.get("host"),
-      xForwardedHost: request.headers.get("x-forwarded-host"),
-      xForwardedProto: request.headers.get("x-forwarded-proto"),
-      nextUrlHostname: request.nextUrl.hostname,
-    });
-  }
-
   // www and non-www both serve the site directly (same Hostinger CNAME target),
-  // so Google was indexing both hostnames. Force www -> apex with a permanent redirect.
-  if (request.nextUrl.hostname === "www.worldopportunitieshub.com") {
+  // so Google was indexing both hostnames. Force www -> apex with a permanent
+  // redirect. request.nextUrl.hostname is unusable here: on Hostinger's managed
+  // Node hosting it's always "0.0.0.0" (the container's bind address), never
+  // the actual requested host — confirmed via a temporary debug endpoint, which
+  // is why two earlier attempts at this redirect silently never fired. The real
+  // host arrives correctly in the "host" request header instead.
+  if (request.headers.get("host") === "www.worldopportunitieshub.com") {
     const url = request.nextUrl.clone();
     url.hostname = "worldopportunitieshub.com";
     return NextResponse.redirect(url, 301);

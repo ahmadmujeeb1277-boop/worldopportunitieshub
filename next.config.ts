@@ -20,6 +20,15 @@ const nextConfig: NextConfig = {
         destination: "/articles/daad-scholarships-2027-how-to-apply-and-every-visa-and-document-you-will-need",
         permanent: true,
       },
+      {
+        // Title was edited after the listing was already indexed, which
+        // regenerated its slug with no redirect (found via a GSC 404 report).
+        source:
+          "/opportunities/scholarship/gates-cambridge-scholarship-2027-fully-funded-postgraduate-study-in-the-uk",
+        destination:
+          "/opportunities/scholarship/gates-cambridge-scholarship-202728-at-the-university-of-cambridge-fully-funded",
+        permanent: true,
+      },
     ];
   },
 };
