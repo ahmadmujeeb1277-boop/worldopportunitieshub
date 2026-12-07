@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Get in touch with the WorldOpportunitiesHub team.",
 };
 
-const CONTACT_EMAIL = "hello@worldopportunitieshub.com";
+const CONTACT_EMAIL = "team@worldopportunitieshub.com";
 
 const reasons = [
   {
