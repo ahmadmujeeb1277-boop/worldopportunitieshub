@@ -4,6 +4,17 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/session-token";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // TEMPORARY: diagnosing why the www->apex redirect below doesn't fire on
+  // Hostinger. Remove this block once that's understood.
+  if (pathname === "/__host-debug") {
+    return NextResponse.json({
+      host: request.headers.get("host"),
+      xForwardedHost: request.headers.get("x-forwarded-host"),
+      xForwardedProto: request.headers.get("x-forwarded-proto"),
+      nextUrlHostname: request.nextUrl.hostname,
+    });
+  }
+
   // www and non-www both serve the site directly (same Hostinger CNAME target),
   // so Google was indexing both hostnames. Force www -> apex with a permanent redirect.
   if (request.nextUrl.hostname === "www.worldopportunitieshub.com") {
