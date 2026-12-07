@@ -86,6 +86,13 @@ body {
   outline-offset: 2px;
 }
 
+/* Hides the cookie banner before paint for a visitor who already decided —
+   set by the inline script in src/app/layout.tsx, not by React state, so
+   there's no flash while the page is still hydrating. */
+.wohub-consent-decided [data-cookie-banner] {
+  display: none;
+}
+
 /* Tailwind Typography ships its own gray scale by default, which doesn't
    track our theme tokens. Rebind its custom properties to our tokens so
    article prose matches the rest of the site. */

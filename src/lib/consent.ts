@@ -34,6 +34,17 @@ export function serializeConsentCookie(choice: ConsentChoice): string {
   return JSON.stringify(stored);
 }
 
+// Client-only: reads the consent cookie straight from document.cookie, so
+// components never need a server-provided prop (which would force the whole
+// site to render dynamically — see CONSENT_INIT_SCRIPT in src/app/layout.tsx).
+export function readConsentCookie(): ConsentChoice | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(
+    new RegExp(`(?:^|; )${CONSENT_COOKIE_NAME}=([^;]*)`),
+  );
+  return parseConsentCookie(match ? decodeURIComponent(match[1]) : null);
+}
+
 export function consentToGtagUpdate(choice: ConsentChoice) {
   return {
     analytics_storage: choice.analytics ? "granted" : "denied",

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Script from "next/script";
 import type { ConsentChoice } from "@/lib/consent";
-import { CONSENT_CHANGED_EVENT } from "@/lib/consent";
+import { CONSENT_CHANGED_EVENT, readConsentCookie } from "@/lib/consent";
 
 const MEASUREMENT_ID = "G-YS0HGDYQ6V";
 
@@ -11,10 +11,14 @@ const MEASUREMENT_ID = "G-YS0HGDYQ6V";
 // denied" — because that's the only way to guarantee _ga/_ga_<id> are never
 // set before consent. (AdSense can't do this, since its script must always
 // stay loaded for Google's site-verification crawler; GA has no such need.)
-export function GoogleAnalytics({ initialConsent }: { initialConsent: ConsentChoice | null }) {
-  const [enabled, setEnabled] = useState(initialConsent?.analytics ?? false);
+// Consent is read from document.cookie on mount, not a server prop, so this
+// page keeps rendering statically (see src/app/layout.tsx for why).
+export function GoogleAnalytics() {
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    if (readConsentCookie()?.analytics) setEnabled(true);
+
     function onConsentChanged(e: Event) {
       const choice = (e as CustomEvent<ConsentChoice>).detail;
       if (choice.analytics) setEnabled(true);

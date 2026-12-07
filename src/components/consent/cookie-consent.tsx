@@ -7,6 +7,7 @@ import {
   CONSENT_COOKIE_MAX_AGE_SECONDS,
   CONSENT_COOKIE_NAME,
   consentToGtagUpdate,
+  readConsentCookie,
   serializeConsentCookie,
   type ConsentChoice,
 } from "@/lib/consent";
@@ -26,14 +27,24 @@ function applyConsent(choice: ConsentChoice) {
   window.dispatchEvent(new CustomEvent(CONSENT_CHANGED_EVENT, { detail: choice }));
 }
 
-export function CookieConsent({ initialConsent }: { initialConsent: ConsentChoice | null }) {
-  const [showBanner, setShowBanner] = useState(initialConsent === null);
-  const [prefs, setPrefs] = useState<ConsentChoice>(
-    initialConsent ?? { analytics: false, advertising: false },
-  );
+// Starts visible on both server and first client render (no hydration
+// mismatch, and a new visitor sees it immediately, same as before). For a
+// returning visitor the pre-paint script in src/app/layout.tsx already hid
+// it via CSS before this ever painted (see .wohub-consent-decided in
+// globals.css) — this effect just syncs React's own state to match, so the
+// banner's DOM node goes away rather than sitting there invisible.
+export function CookieConsent() {
+  const [showBanner, setShowBanner] = useState(true);
+  const [prefs, setPrefs] = useState<ConsentChoice>({ analytics: false, advertising: false });
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    const existing = readConsentCookie();
+    if (existing) {
+      setShowBanner(false);
+      setPrefs(existing);
+    }
+
     const openSettings = () => dialogRef.current?.showModal();
     window.addEventListener("open-cookie-settings", openSettings);
     return () => window.removeEventListener("open-cookie-settings", openSettings);
@@ -64,6 +75,7 @@ export function CookieConsent({ initialConsent }: { initialConsent: ConsentChoic
     <>
       {showBanner && (
         <div
+          data-cookie-banner
           role="dialog"
           aria-label="Cookie consent"
           className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card px-4 py-5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] sm:px-6"

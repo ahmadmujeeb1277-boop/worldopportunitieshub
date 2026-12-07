@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { Inter, Playfair_Display } from "next/font/google";
 import { GoogleAdsense } from "@/components/google-adsense";
 import { CookieConsent } from "@/components/consent/cookie-consent";
-import { CONSENT_COOKIE_NAME, parseConsentCookie } from "@/lib/consent";
+import { CONSENT_COOKIE_NAME, CONSENT_VERSION } from "@/lib/consent";
 import "./globals.css";
 
 const inter = Inter({
@@ -43,10 +42,36 @@ export const metadata: Metadata = {
 // the "dark" Tailwind variant above keys off of.
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`;
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const cookieStore = await cookies();
-  const initialConsent = parseConsentCookie(cookieStore.get(CONSENT_COOKIE_NAME)?.value);
+// Same idea, for cookie consent: reading the consent cookie with next/headers
+// would force every page on the site to render dynamically instead of
+// statically. Reading document.cookie here instead — synchronously, before
+// paint — keeps pages static while still hiding the banner instantly for a
+// returning visitor (see the .wohub-consent-decided rule in globals.css) and
+// setting Google's Consent Mode default before any tracking script loads.
+const CONSENT_INIT_SCRIPT = `(function(){
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  var defaults = {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  try {
+    var m = document.cookie.match(/(?:^|; )${CONSENT_COOKIE_NAME}=([^;]*)/);
+    var p = m ? JSON.parse(decodeURIComponent(m[1])) : null;
+    if (p && p.v === ${CONSENT_VERSION} && typeof p.analytics === "boolean" && typeof p.advertising === "boolean") {
+      defaults = {
+        analytics_storage: p.analytics ? 'granted' : 'denied',
+        ad_storage: p.advertising ? 'granted' : 'denied',
+        ad_user_data: p.advertising ? 'granted' : 'denied',
+        ad_personalization: p.advertising ? 'granted' : 'denied'
+      };
+      document.documentElement.classList.add("wohub-consent-decided");
+    } else {
+      defaults.wait_for_update = 500;
+    }
+  } catch(e) { defaults.wait_for_update = 500; }
+  gtag('consent','default',defaults);
+})();`;
 
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -55,9 +80,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        <GoogleAdsense initialConsent={initialConsent} />
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_INIT_SCRIPT }} />
+        <GoogleAdsense />
         {children}
-        <CookieConsent initialConsent={initialConsent} />
+        <CookieConsent />
       </body>
     </html>
   );
