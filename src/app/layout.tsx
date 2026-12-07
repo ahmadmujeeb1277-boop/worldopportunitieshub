@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { GoogleAdsense } from "@/components/google-adsense";
 import { CookieConsent } from "@/components/consent/cookie-consent";
 import { CONSENT_COOKIE_NAME, CONSENT_VERSION } from "@/lib/consent";
 import "./globals.css";
@@ -81,7 +80,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CONSENT_INIT_SCRIPT }} />
-        <GoogleAdsense />
         {children}
         <CookieConsent />
       </body>
