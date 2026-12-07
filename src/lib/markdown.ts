@@ -1,5 +1,6 @@
 import { marked, Marked, type Tokens } from "marked";
 import slugify from "slugify";
+import DOMPurify from "isomorphic-dompurify";
 
 // Admin content was written with bold/italic standing in for subheadings
 // ("**Who Is This Program For?**" as its own line) instead of real markdown
@@ -21,7 +22,8 @@ function promotePseudoHeadings(source: string): string {
 }
 
 export function renderMarkdown(source: string): string {
-  return marked.parse(promotePseudoHeadings(source), { async: false }) as string;
+  const html = marked.parse(promotePseudoHeadings(source), { async: false }) as string;
+  return DOMPurify.sanitize(html, { ADD_ATTR: ["id"] });
 }
 
 export interface TocItem {
@@ -67,7 +69,8 @@ export function renderMarkdownWithToc(source: string): { html: string; toc: TocI
     },
   });
 
-  const html = instance.parse(promotePseudoHeadings(source), { async: false }) as string;
+  const rawHtml = instance.parse(promotePseudoHeadings(source), { async: false }) as string;
+  const html = DOMPurify.sanitize(rawHtml, { ADD_ATTR: ["id"] });
   return { html, toc };
 }
 
