@@ -14,9 +14,11 @@ export default function PrivacyPage() {
       <div className="prose prose-neutral mt-8 max-w-none prose-headings:font-display prose-a:text-primary">
         <h2>What we collect</h2>
         <p>
-          If you subscribe to our newsletter, we collect the email address you provide. We
-          do not require an account or collect personal information to browse or search
-          opportunities on this site.
+          If you subscribe to our newsletter, we collect the email address you provide. If
+          you submit a review of a listing, we collect your name, email address, rating and
+          comment; your email is used only to review submissions for spam and is never shown
+          publicly. We do not require an account or collect personal information to browse or
+          search opportunities on this site.
         </p>
         <p>
           Like most websites, our hosting and analytics providers may automatically collect

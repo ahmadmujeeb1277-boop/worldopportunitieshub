@@ -60,6 +60,12 @@ model Opportunity {
   tags          TagOnOpportunity[]
   authorId      String?
   author        Author?  @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  reviews       Review[]
+  // Recomputed from approved reviews only, each time one is approved —
+  // lets listing cards show a rating badge without an aggregate query
+  // per card.
+  avgRating     Float?
+  reviewCount   Int      @default(0)
 
   @@index([type])
   @@index([region])
@@ -67,6 +73,22 @@ model Opportunity {
   @@index([deadline])
   @@index([status, publishedAt])
   @@index([authorId])
+}
+
+model Review {
+  id            String   @id @default(cuid())
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  reviewerName  String
+  // Never returned by any public API or rendered on any public page —
+  // kept only so admin moderation can spot repeat/duplicate submissions.
+  reviewerEmail String
+  rating        Int // 1-5
+  comment       String   @db.Text
+  status        String   @default("pending") // pending | approved | rejected
+  createdAt     DateTime @default(now())
+
+  @@index([opportunityId, status])
 }
 
 model Article {

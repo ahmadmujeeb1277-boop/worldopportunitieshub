@@ -31,6 +31,7 @@ import { CardImage } from "@/components/card-image";
 import { TableOfContents } from "@/components/table-of-contents";
 import { FaqList } from "@/components/faq-list";
 import { SectionBlock } from "@/components/section-block";
+import { ReviewsSection } from "@/components/reviews-section";
 import { Byline } from "@/components/byline";
 import { AuthorCard } from "@/components/author-card";
 import { typeTheme } from "@/lib/type-theme";
@@ -152,6 +153,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
       ...s.toc.map((t) => ({ ...t, level: 3 as const })),
     ]),
     ...(faqs.length > 0 ? [{ id: "faqs", text: "FAQs", level: 2 as const }] : []),
+    { id: "reviews", text: "Reviews", level: 2 as const },
   ];
 
   return (
@@ -362,6 +364,14 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
               </div>
             </section>
           )}
+
+          <ReviewsSection
+            opportunityId={opportunity.id}
+            avgRating={opportunity.avgRating}
+            reviewCount={opportunity.reviewCount}
+            reviews={opportunity.reviews}
+            theme={theme}
+          />
 
           <p className="mt-8 rounded-lg border border-border bg-muted/40 p-4 text-xs text-muted-foreground">
             WorldOpportunitiesHub is an independent information platform. We are not

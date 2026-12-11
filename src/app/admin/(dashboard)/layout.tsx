@@ -5,6 +5,7 @@ import {
   Newspaper,
   Envelope,
   IdentificationCard,
+  Star,
   SignOut,
   ArrowSquareOut,
 } from "@phosphor-icons/react/dist/ssr";
@@ -16,6 +17,7 @@ const navItems = [
   { href: "/admin/opportunities", label: "Opportunities", Icon: GraduationCap },
   { href: "/admin/articles", label: "Articles", Icon: Newspaper },
   { href: "/admin/authors", label: "Authors", Icon: IdentificationCard },
+  { href: "/admin/reviews", label: "Reviews", Icon: Star },
   { href: "/admin/subscribers", label: "Subscribers", Icon: Envelope },
 ];
 

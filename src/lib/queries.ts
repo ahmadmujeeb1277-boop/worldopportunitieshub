@@ -118,7 +118,17 @@ export async function searchOpportunities(filters: OpportunityFilters) {
 export function opportunityBySlug(slug: string) {
   return prisma.opportunity.findUnique({
     where: { slug },
-    include: { tags: { include: { tag: true } }, author: true },
+    include: {
+      tags: { include: { tag: true } },
+      author: true,
+      // reviewerEmail is never selected here — this feeds the public
+      // detail page, and the field must never reach a public response.
+      reviews: {
+        where: { status: "approved" },
+        orderBy: { createdAt: "desc" },
+        select: { id: true, reviewerName: true, rating: true, comment: true, createdAt: true },
+      },
+    },
   });
 }
 

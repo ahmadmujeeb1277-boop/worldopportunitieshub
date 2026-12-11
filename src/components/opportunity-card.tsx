@@ -4,7 +4,26 @@ import type { Opportunity } from "@prisma/client";
 import { opportunityTypeLabel, regionLabel, fundingTypeLabel } from "@/lib/taxonomy";
 import { formatDate, formatDeadline } from "@/lib/format";
 import { typeTheme } from "@/lib/type-theme";
+import { StarRating } from "@/components/star-rating";
 import { CardImage } from "./card-image";
+
+function RatingBadge({
+  avgRating,
+  reviewCount,
+  className = "",
+}: {
+  avgRating: number | null;
+  reviewCount: number;
+  className?: string;
+}) {
+  if (reviewCount <= 0) return null;
+  return (
+    <span className={`flex items-center gap-1 text-xs font-medium text-muted-foreground ${className}`}>
+      <StarRating value={avgRating ?? 0} size={12} />
+      {(avgRating ?? 0).toFixed(1)} ({reviewCount})
+    </span>
+  );
+}
 
 // One card design everywhere a listing appears. `compact` trades the
 // 16:9 hero image and full paragraph for a smaller thumbnail and tighter
@@ -44,6 +63,7 @@ export function OpportunityCard({
             {opportunity.title}
           </h3>
           <p className="line-clamp-1 text-xs text-muted-foreground">{opportunity.summary}</p>
+          <RatingBadge avgRating={opportunity.avgRating} reviewCount={opportunity.reviewCount} />
           <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1">
               <CalendarBlank size={12} aria-hidden="true" />
@@ -93,6 +113,8 @@ export function OpportunityCard({
         </h3>
 
         <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{opportunity.summary}</p>
+
+        <RatingBadge avgRating={opportunity.avgRating} reviewCount={opportunity.reviewCount} className="mt-2" />
 
         <div className="mb-4 mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
