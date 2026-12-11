@@ -60,7 +60,7 @@ export default function AboutPage() {
         <h2>Who writes this</h2>
         <p>
           Every listing and guide on WorldOpportunitiesHub is researched, written, and
-          verified by <strong>Jabeen</strong>, following the process above.
+          verified by <strong>Ahmed</strong>, following the process above.
         </p>
       </div>
 

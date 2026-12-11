@@ -59,7 +59,7 @@ export default function EditorialPolicyPage() {
 
         <h2>Authorship</h2>
         <p>
-          Content on WorldOpportunitiesHub is researched, written, and verified by Jabeen,
+          Content on WorldOpportunitiesHub is researched, written, and verified by Ahmed,
           following the process above.
         </p>
       </div>
