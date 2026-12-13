@@ -21,10 +21,21 @@ export default function EditorialPolicyPage() {
       <div className="prose prose-neutral mt-10 max-w-none prose-headings:font-display prose-a:text-primary">
         <h2>Sourcing</h2>
         <p>
-          Every listing starts from the provider&apos;s own announcement or programme page —
-          a university, government body, foundation, UN agency, or employer. We do not
-          source listings from other aggregator sites, and we do not accept payment from
-          any organization to list, rank, or describe their opportunity.
+          We may first hear about an opportunity on another website or on social media.
+          Before we publish it, we check it against the provider&apos;s own announcement or
+          programme page, and we link to that page.
+        </p>
+        <p>
+          We do not accept payment from any organisation to list, rank or describe its
+          opportunity, and we do not use affiliate or referral links.
+        </p>
+
+        <h2>How we use AI</h2>
+        <p>
+          We use AI tools to write first drafts, improve wording and help compare our pages
+          with official sources. AI can make mistakes, so Ahmed checks the main facts before
+          a page is published. We do not use AI to invent quotes, reviews or personal
+          experiences.
         </p>
 
         <h2>Fact-checking</h2>
@@ -35,17 +46,24 @@ export default function EditorialPolicyPage() {
           listings show funding type as &ldquo;Unspecified&rdquo; instead of a guess.
         </p>
 
-        <h2>Original writing</h2>
+        <h2>Checking event costs</h2>
         <p>
-          Summaries and guides are written in our own words from the source material, not
-          copied or lightly reworded from other websites. Every listing links back to the
-          official page so you can verify details yourself.
+          Some youth summits charge fees. For these, we try to show the full price, how many
+          places are really funded, and the refund rules. If we can&apos;t confirm something
+          about an organiser, we say so.
+        </p>
+
+        <h2>Original wording</h2>
+        <p>
+          Our summaries and guides are based on the source material, not copied from other
+          websites. Every listing links back to the official page so you can check details
+          yourself.
         </p>
 
         <h2>Keeping listings current</h2>
         <p>
-          As deadlines pass, listings are marked &ldquo;Closed&rdquo; rather than deleted,
-          so the page stays useful as a record. The &ldquo;Last updated&rdquo; date on each
+          When a deadline passes, the listing is marked &ldquo;Closed&rdquo;. We may later
+          remove it, or turn it into a guide for the next round. The &ldquo;Last updated&rdquo; date on each
           listing reflects the last time its content was actually reviewed or edited.
         </p>
 
@@ -59,8 +77,8 @@ export default function EditorialPolicyPage() {
 
         <h2>Authorship</h2>
         <p>
-          Content on WorldOpportunitiesHub is researched, written, and verified by Ahmed,
-          following the process above.
+          Ahmed is responsible for what we publish. Drafts are written with the help of AI
+          tools and checked by Ahmed.
         </p>
       </div>
     </div>

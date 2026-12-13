@@ -23,7 +23,7 @@ export default function DisclaimerPage() {
         <h2>No application processing</h2>
         <p>
           We do not collect, process, or review applications for any opportunity listed on
-          this site. When you click &ldquo;Apply on Official Website,&rdquo; you are
+          this site. When you click &ldquo;Apply,&rdquo; you are
           redirected to the official provider&apos;s own website to complete your
           application directly with them.
         </p>

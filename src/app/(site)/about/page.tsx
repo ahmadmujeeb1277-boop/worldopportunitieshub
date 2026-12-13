@@ -30,8 +30,8 @@ export default function AboutPage() {
         <h2>What we don&apos;t do</h2>
         <p>
           We are <strong>not</strong> the provider of any opportunity listed on this site,
-          and we do not process applications. When you click &ldquo;Apply on Official
-          Website,&rdquo; you leave WorldOpportunitiesHub and complete your application
+          and we do not process applications. When you click &ldquo;Apply&rdquo;
+          on a listing, you leave WorldOpportunitiesHub and complete your application
           directly with the organization offering it.
         </p>
 
@@ -43,24 +43,45 @@ export default function AboutPage() {
           an application.
         </p>
 
-        <h2>How we verify opportunities</h2>
-        <p>Every listing on WorldOpportunitiesHub goes through the same process:</p>
-        <ol>
-          <li>We read the official announcement or programme page ourselves — we don&apos;t copy listings from other aggregators.</li>
-          <li>We check the stated deadline, funding type, and eligibility against that official page before publishing.</li>
-          <li>We write the summary and details in our own words. If a detail isn&apos;t confirmed on the official page, we say so rather than guess.</li>
-          <li>We revisit listings as deadlines approach, and mark them &ldquo;Closed&rdquo; once they pass rather than deleting them, so the page stays useful as a record.</li>
-        </ol>
+        <h2>Who runs this site</h2>
         <p>
-          We&apos;re a small, independent team — not every listing is reviewed on a fixed
-          schedule, so always treat the official page as the final word on eligibility and
-          deadlines.
+          I&apos;m Ahmed, and I run WorldOpportunitiesHub. I&apos;m a working professional,
+          and I&apos;ve applied for an international programme myself. I started this site
+          because good information about scholarships and fellowships is often hard to find
+          in one place.
+        </p>
+        <p>
+          This site gives information only. It is not official advice about admissions,
+          visas or money.
         </p>
 
-        <h2>Who writes this</h2>
+        <h2>How our listings are made</h2>
+        <ol>
+          <li>
+            <strong>Find.</strong> We look for opportunities from universities, governments,
+            foundations, UN agencies and employers. Sometimes we first hear about one on
+            another website.
+          </li>
+          <li>
+            <strong>Draft.</strong> An AI tool writes a first draft, based on the official
+            page.
+          </li>
+          <li>
+            <strong>Check.</strong> Ahmed compares the deadline, funding, eligibility and
+            links with the official page before publishing.
+          </li>
+          <li>
+            <strong>Update.</strong> We correct listings when we find a mistake, and mark them
+            &ldquo;Closed&rdquo; when the deadline passes.
+          </li>
+        </ol>
+
+        <h2>We make mistakes, and we fix them</h2>
         <p>
-          Every listing and guide on WorldOpportunitiesHub is researched, written, and
-          verified by <strong>Ahmed</strong>, following the process above.
+          In December 2026, we compared our open listings with their official pages. We found
+          wrong deadlines, broken links and places described as &ldquo;fully funded&rdquo;
+          that were not. We corrected them, and removed some listings. If you find a mistake,
+          please <a href="/contact">tell us</a>.
         </p>
       </div>
 

@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Author address did not match the author's public name.
+        source: "/authors/jabeen",
+        destination: "/authors/ahmed",
+        permanent: true,
+      },
+      {
         // Title field had a stray "Title: " prefix, which also baked into
         // the old slug; permanent redirect so the already-indexed URL and
         // any existing backlinks keep working.
