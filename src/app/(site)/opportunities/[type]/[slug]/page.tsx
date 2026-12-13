@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   CalendarBlank,
   MapPin,
@@ -14,7 +14,7 @@ import {
   PaperPlaneTilt,
   Question,
 } from "@phosphor-icons/react/dist/ssr";
-import { opportunityBySlug, relatedOpportunities } from "@/lib/queries";
+import { opportunityBySlug, opportunityCountsByType, relatedOpportunities } from "@/lib/queries";
 import { prisma } from "@/lib/prisma";
 import {
   opportunityTypeLabel,
@@ -108,8 +108,14 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
   const { type, slug } = await params;
   const opportunity = await opportunityBySlug(slug);
 
-  if (!opportunity || opportunity.type !== type || opportunity.status !== "published") {
-    notFound();
+  if (!opportunity || opportunity.type !== type) notFound();
+
+  if (opportunity.status !== "published") {
+    if (!opportunity.publishedAt) notFound();
+    // Was live once and has been unpublished: keep old links useful. Temporary,
+    // because the listing may be published again when the programme reopens.
+    const counts = await opportunityCountsByType();
+    redirect(counts[type] > 0 ? `/opportunities/${type}` : "/opportunities");
   }
 
   prisma.opportunity.update({ where: { id: opportunity.id }, data: { viewCount: { increment: 1 } } }).catch(() => {});
