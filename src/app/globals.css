@@ -123,3 +123,8 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Long bare URLs in listings otherwise push the page wider than a phone screen. */
+.prose a {
+  overflow-wrap: anywhere;
+}
