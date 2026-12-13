@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // COP31 is over; its overview was merged into the badge guide, now about COP32.
+        source: "/articles/cop31-antalya-2026-everything-you-need-to-know-about-the-un-climate-conference",
+        destination:
+          "/articles/how-to-get-a-cop31-badge-your-complete-guide-to-attending-the-un-climate-conference-in-antalya",
+        permanent: true,
+      },
+      {
         // Author address did not match the author's public name.
         source: "/authors/jabeen",
         destination: "/authors/ahmed",
