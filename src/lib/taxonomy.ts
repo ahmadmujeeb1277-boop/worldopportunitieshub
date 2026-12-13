@@ -43,6 +43,7 @@ export const REGIONS = [
 export const FUNDING_TYPES = [
   { value: "fully-funded", label: "Fully Funded" },
   { value: "partially-funded", label: "Partially Funded" },
+  { value: "free", label: "Free" },
   { value: "paid", label: "Paid" },
   { value: "unpaid", label: "Unpaid" },
   { value: "unspecified", label: "Unspecified" },

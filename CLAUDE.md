@@ -64,7 +64,7 @@ simple English, do one thing at a time, and show results before moving on.
   type: scholarship, job, grant, fellowship, internship, competition, conference, **course**,
   exchange, training, workshop, volunteering, other. region: africa, asia, europe, north-america,
   south-america, oceania, middle-east, global. level: high-school, undergraduate, masters, phd,
-  postdoc, professional, any. fundingType: fully-funded, partially-funded, paid, unpaid,
+  postdoc, professional, any. fundingType: fully-funded, partially-funded, free (free courses and events), paid, unpaid,
   unspecified.
 - **Adding a new opportunity type** (done once for "course", 2026-11): add it to `OPPORTUNITY_TYPES`
   in `taxonomy.ts` and a matching entry in `type-theme.ts` (color) and `card-image.tsx` (icon) — the
