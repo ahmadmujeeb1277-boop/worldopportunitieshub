@@ -1,4 +1,4 @@
-import { OPPORTUNITY_TYPES, REGIONS, LEVELS, FUNDING_TYPES } from "@/lib/taxonomy";
+import { openOpportunityTypes, REGIONS, LEVELS, FUNDING_TYPES } from "@/lib/taxonomy";
 
 export function OpportunityFilters({
   basePath,
@@ -51,10 +51,10 @@ export function OpportunityFilters({
             className="w-full cursor-pointer rounded-md border border-border bg-background px-3 py-2 text-sm focus:border-primary"
           >
             <option value="">All types{totalCount != null && ` (${totalCount})`}</option>
-            {OPPORTUNITY_TYPES.map((t) => (
+            {openOpportunityTypes(counts).map((t) => (
               <option key={t.value} value={t.value}>
                 {t.label}
-                {counts[t.value] != null && ` (${counts[t.value]})`}
+                {` (${counts[t.value]})`}
               </option>
             ))}
           </select>

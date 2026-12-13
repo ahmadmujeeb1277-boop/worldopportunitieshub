@@ -5,7 +5,7 @@ import Link from "next/link";
 import { List, X, MagnifyingGlass, CaretDown } from "@phosphor-icons/react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
-import { OPPORTUNITY_TYPES } from "@/lib/taxonomy";
+import { openOpportunityTypes } from "@/lib/taxonomy";
 
 const primaryLinks = [
   { type: "scholarship", href: "/opportunities/scholarship", label: "Scholarships" },
@@ -18,7 +18,7 @@ export function Navbar({ counts = {} }: { counts?: Record<string, number> }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const moreTypes = OPPORTUNITY_TYPES;
+  const openTypes = openOpportunityTypes(counts);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
@@ -26,7 +26,7 @@ export function Navbar({ counts = {} }: { counts?: Record<string, number> }) {
         <Logo />
 
         <nav className="hidden items-center gap-1 whitespace-nowrap xl:flex" aria-label="Primary">
-          {primaryLinks.map((link) => (
+          {primaryLinks.filter((link) => counts[link.type] > 0).map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -55,7 +55,7 @@ export function Navbar({ counts = {} }: { counts?: Record<string, number> }) {
             </button>
             {moreOpen && (
               <div className="absolute left-0 top-full w-56 rounded-lg border border-border bg-card p-2 shadow-lg">
-                {moreTypes.map((t) => (
+                {openTypes.map((t) => (
                   <Link
                     key={t.value}
                     href={`/opportunities/${t.value}`}
@@ -126,7 +126,7 @@ export function Navbar({ counts = {} }: { counts?: Record<string, number> }) {
           className="border-t border-border bg-card px-4 py-3 xl:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {OPPORTUNITY_TYPES.map((t) => (
+            {openTypes.map((t) => (
               <li key={t.value}>
                 <Link
                   href={`/opportunities/${t.value}`}

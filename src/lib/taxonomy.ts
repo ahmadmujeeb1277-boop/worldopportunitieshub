@@ -14,6 +14,11 @@ export const OPPORTUNITY_TYPES = [
   { value: "other", label: "Other" },
 ] as const;
 
+// Categories with at least one open listing, so menus never lead to an empty page.
+export function openOpportunityTypes(counts: Record<string, number>) {
+  return OPPORTUNITY_TYPES.filter((t) => counts[t.value] > 0);
+}
+
 export const LEVELS = [
   { value: "high-school", label: "High School" },
   { value: "undergraduate", label: "Undergraduate" },

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { OPPORTUNITY_TYPES, opportunityTypeLabel } from "@/lib/taxonomy";
+import { openOpportunityTypes } from "@/lib/taxonomy";
+import { opportunityCountsByType } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "Sitemap",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function HtmlSitemapPage() {
+  const counts = await opportunityCountsByType();
   const articles = await prisma.article.findMany({
     where: { status: "published" },
     select: { slug: true, title: true },
@@ -43,13 +45,13 @@ export default async function HtmlSitemapPage() {
                 All opportunities
               </Link>
             </li>
-            {OPPORTUNITY_TYPES.map((t) => (
+            {openOpportunityTypes(counts).map((t) => (
               <li key={t.value}>
                 <Link
                   href={`/opportunities/${t.value}`}
                   className="text-sm text-muted-foreground hover:text-primary"
                 >
-                  {opportunityTypeLabel(t.value)}
+                  {t.label}
                 </Link>
               </li>
             ))}

@@ -21,8 +21,40 @@ function promotePseudoHeadings(source: string): string {
     .join("\n");
 }
 
+// Many listings end with a two-column facts table typed without a header row.
+// Markdown only recognises a table that has one, so those rows showed up as
+// literal "| Organization | ... |" text. Adds the missing header at render time.
+function addMissingTableHeaders(source: string): string {
+  const isRow = (line = "") => /^\s*\|[^|]+\|[^|]+\|\s*$/.test(line);
+  const isSeparator = (line = "") => /^\s*\|[\s:|-]+\|\s*$/.test(line);
+  const lines = source.split(/\r?\n/);
+  return lines
+    .flatMap((line, i) =>
+      isRow(line) && !isRow(lines[i - 1]) && !isSeparator(lines[i + 1])
+        ? ["| Detail | Information |", "| --- | --- |", line]
+        : [line],
+    )
+    .join("\n");
+}
+
+function normalizeMarkdown(source: string): string {
+  return addMissingTableHeaders(promotePseudoHeadings(source));
+}
+
+// The listing page already shows one disclaimer of its own, so the copy typed
+// at the end of most listing bodies is dropped rather than shown twice.
+export function stripSiteDisclaimer(source: string): string {
+  return source
+    .split(/\r?\n/)
+    .filter(
+      (line) =>
+        !/^[*_\s]*(Disclaimer:[*_\s]*)?World ?Opportunities ?Hub is an independent information platform\./i.test(line),
+    )
+    .join("\n");
+}
+
 export function renderMarkdown(source: string): string {
-  const html = marked.parse(promotePseudoHeadings(source), { async: false }) as string;
+  const html = marked.parse(normalizeMarkdown(source), { async: false }) as string;
   return DOMPurify.sanitize(html, { ADD_ATTR: ["id"] });
 }
 
@@ -69,7 +101,7 @@ export function renderMarkdownWithToc(source: string): { html: string; toc: TocI
     },
   });
 
-  const rawHtml = instance.parse(promotePseudoHeadings(source), { async: false }) as string;
+  const rawHtml = instance.parse(normalizeMarkdown(source), { async: false }) as string;
   const html = DOMPurify.sanitize(rawHtml, { ADD_ATTR: ["id"] });
   return { html, toc };
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
 import type { Opportunity } from "@prisma/client";
-import { OPPORTUNITY_TYPES } from "@/lib/taxonomy";
+import { openOpportunityTypes } from "@/lib/taxonomy";
 import { opportunityTypeLabel } from "@/lib/taxonomy";
 import { formatDeadline } from "@/lib/format";
 import { typeTheme } from "@/lib/type-theme";
@@ -70,14 +70,14 @@ export function LiveHero({
         </form>
 
         <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm">
-          {OPPORTUNITY_TYPES.slice(0, 7).map((t) => (
+          {openOpportunityTypes(counts).slice(0, 7).map((t) => (
             <Link
               key={t.value}
               href={`/opportunities/${t.value}`}
               className="rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 font-medium text-white transition-colors hover:border-white hover:bg-white/20"
             >
               {t.label}
-              {counts[t.value] != null && <span className="text-white/70"> ({counts[t.value]})</span>}
+              <span className="text-white/70"> ({counts[t.value]})</span>
             </Link>
           ))}
         </div>

@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
-import { OPPORTUNITY_TYPES } from "@/lib/taxonomy";
+import { openOpportunityTypes } from "@/lib/taxonomy";
+import { opportunityCountsByType } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-  const [opportunities, articles, authors] = await Promise.all([
+  const [opportunities, articles, authors, counts] = await Promise.all([
     prisma.opportunity.findMany({
       where: { status: "published" },
       select: { slug: true, type: true, updatedAt: true, contentUpdatedAt: true, publishedAt: true },
@@ -17,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       select: { slug: true, updatedAt: true },
     }),
     prisma.author.findMany({ select: { slug: true, updatedAt: true } }),
+    opportunityCountsByType(),
   ]);
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -27,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.3 },
   ];
 
-  const typePages: MetadataRoute.Sitemap = OPPORTUNITY_TYPES.map((t) => ({
+  const typePages: MetadataRoute.Sitemap = openOpportunityTypes(counts).map((t) => ({
     url: `${base}/opportunities/${t.value}`,
     changeFrequency: "daily",
     priority: 0.7,

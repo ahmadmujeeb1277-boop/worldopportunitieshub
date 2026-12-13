@@ -84,7 +84,7 @@ simple English, do one thing at a time, and show results before moving on.
   72 hours, any category, queried in the DB), Scholarships, Conferences, Fellowships, Jobs,
   Grants, **Courses**, Guides & Articles, then the newsletter signup. Navbar: Scholarships,
   Conferences, Grants, Fellowships, More (all other types incl. Jobs), Articles, About. Hero pills
-  and the footer's category list both show `OPPORTUNITY_TYPES.slice(0, 7)` — kept in sync
+  and the footer's category list both show `openOpportunityTypes(counts).slice(0, 7)` (types with no open listings are hidden from every menu and the sitemap) — kept in sync
   deliberately (2026-11 redesign: Conferences was missing from both because the slice used to stop
   at 6).
 - Expired listings (deadline passed) are hidden from lists but the detail page stays up with a

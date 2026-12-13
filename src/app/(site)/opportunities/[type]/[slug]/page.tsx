@@ -22,8 +22,8 @@ import {
   levelLabel,
   fundingTypeLabel,
 } from "@/lib/taxonomy";
-import { formatDeadline, formatDate } from "@/lib/format";
-import { renderMarkdownWithToc, parseFaqs } from "@/lib/markdown";
+import { formatDeadline, formatDate, isClosed as deadlinePassed } from "@/lib/format";
+import { renderMarkdownWithToc, parseFaqs, stripSiteDisclaimer } from "@/lib/markdown";
 import { OpportunityCard } from "@/components/opportunity-card";
 import { ApplyButton } from "@/components/apply-button";
 import { JsonLd } from "@/components/json-ld";
@@ -35,7 +35,6 @@ import { ReviewsSection } from "@/components/reviews-section";
 import { Byline } from "@/components/byline";
 import { AuthorCard } from "@/components/author-card";
 import { typeTheme } from "@/lib/type-theme";
-import { isPast } from "date-fns";
 
 const SECTION_ICONS = {
   eligibility: CheckCircle,
@@ -116,7 +115,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
   prisma.opportunity.update({ where: { id: opportunity.id }, data: { viewCount: { increment: 1 } } }).catch(() => {});
 
   const related = await relatedOpportunities(opportunity.type, opportunity.id, 3);
-  const isClosed = opportunity.deadline ? isPast(opportunity.deadline) : false;
+  const isClosed = deadlinePassed(opportunity.deadline);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
   const theme = typeTheme(opportunity.type);
@@ -125,7 +124,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
   // our own markdown renderer is safe to inject without a sanitizer here.
   // Each section renders (and gets an id) on its own, so the heading is a
   // real styled JSX element, not something fished out of the markdown.
-  const overview = renderMarkdownWithToc(opportunity.body);
+  const overview = renderMarkdownWithToc(stripSiteDisclaimer(opportunity.body));
   const sections = (
     [
       ["eligibility", "Eligibility", opportunity.eligibility],
@@ -331,15 +330,21 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
             >
               The deadline for this opportunity has passed. Check the official website to see
               if applications reopen, or{" "}
-              <Link href={`/opportunities/${opportunity.type}`} className="underline">
-                browse other {opportunityTypeLabel(opportunity.type).toLowerCase()}
-              </Link>
+              {related.length > 0 ? (
+                <Link href={`/opportunities/${opportunity.type}`} className="underline">
+                  browse other {opportunityTypeLabel(opportunity.type).toLowerCase()}
+                </Link>
+              ) : (
+                <Link href="/opportunities" className="underline">
+                  browse all open opportunities
+                </Link>
+              )}
               .
             </p>
           )}
 
           <div className="mt-6 lg:hidden">
-            <ApplyButton href={opportunity.officialUrl} />
+            <ApplyButton href={opportunity.officialUrl} closed={isClosed} />
           </div>
 
           <TableOfContents items={fullToc} />
@@ -376,7 +381,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
           <p className="mt-8 rounded-lg border border-border bg-muted/40 p-4 text-xs text-muted-foreground">
             WorldOpportunitiesHub is an independent information platform. We are not
             affiliated with or endorsed by {opportunity.organization}. Always verify
-            details on the official website before applying.
+            details and any fees on the official website before applying.
           </p>
 
           <AuthorCard author={opportunity.author} />
@@ -431,7 +436,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
             </dl>
 
             <div className="mt-6 hidden lg:block">
-              <ApplyButton href={opportunity.officialUrl} />
+              <ApplyButton href={opportunity.officialUrl} closed={isClosed} />
             </div>
             <p className="mt-3 text-center text-xs text-muted-foreground">
               Opens the official site in a new tab

@@ -1,11 +1,10 @@
 import { unstable_cache } from "next/cache";
+import { startOfToday } from "date-fns";
 import { prisma } from "./prisma";
 
 // Listings with no deadline (rolling) or a deadline that hasn't passed yet.
 function stillOpen() {
-  const startOfToday = new Date();
-  startOfToday.setHours(0, 0, 0, 0);
-  return { OR: [{ deadline: null }, { deadline: { gte: startOfToday } }] };
+  return { OR: [{ deadline: null }, { deadline: { gte: startOfToday() } }] };
 }
 
 export function featuredOpportunities(take = 6) {
@@ -53,7 +52,7 @@ export function openOpportunityCount() {
 // real listings, not a decorative counter.
 export function closingSoonOpportunities(take = 4) {
   return prisma.opportunity.findMany({
-    where: { status: "published", deadline: { gte: new Date() } },
+    where: { status: "published", deadline: { gte: startOfToday() } },
     orderBy: { deadline: "asc" },
     take,
   });

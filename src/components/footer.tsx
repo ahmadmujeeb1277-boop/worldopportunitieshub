@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./logo";
-import { OPPORTUNITY_TYPES, REGIONS } from "@/lib/taxonomy";
+import { openOpportunityTypes, REGIONS } from "@/lib/taxonomy";
 import { NewsletterForm } from "./newsletter-form";
 import { WhatsAppBanner } from "./whatsapp-banner";
 import { SocialBand } from "./social-buttons";
@@ -25,14 +25,13 @@ export function Footer({ counts = {} }: { counts?: Record<string, number> }) {
           <div>
             <h3 className="text-sm font-semibold text-card-foreground">Opportunities</h3>
             <ul className="mt-4 space-y-2.5">
-              {OPPORTUNITY_TYPES.slice(0, 7).map((t) => (
+              {openOpportunityTypes(counts).slice(0, 7).map((t) => (
                 <li key={t.value}>
                   <Link
                     href={`/opportunities/${t.value}`}
                     className="text-sm text-muted-foreground hover:text-primary"
                   >
-                    {t.label}
-                    {counts[t.value] != null && ` (${counts[t.value]})`}
+                    {t.label} ({counts[t.value]})
                   </Link>
                 </li>
               ))}
