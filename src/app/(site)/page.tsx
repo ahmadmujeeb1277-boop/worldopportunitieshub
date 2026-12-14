@@ -50,11 +50,6 @@ export default async function HomePage() {
           "@type": "WebSite",
           name: "WorldOpportunitiesHub",
           url: siteUrl,
-          potentialAction: {
-            "@type": "SearchAction",
-            target: `${siteUrl}/opportunities?q={search_term_string}`,
-            "query-input": "required name=search_term_string",
-          },
         }}
       />
       <JsonLd

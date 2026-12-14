@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   CalendarBlank,
   MapPin,
@@ -112,10 +112,11 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
 
   if (opportunity.status !== "published") {
     if (!opportunity.publishedAt) notFound();
-    // Was live once and has been unpublished: keep old links useful. Temporary,
-    // because the listing may be published again when the programme reopens.
+    // Was live once and has been unpublished: keep old links useful. Permanent,
+    // so Google drops the old address. Sent with no-store, so browsers don't
+    // remember it if the listing is published again.
     const counts = await opportunityCountsByType();
-    redirect(counts[type] > 0 ? `/opportunities/${type}` : "/opportunities");
+    permanentRedirect(counts[type] > 0 ? `/opportunities/${type}` : "/opportunities");
   }
 
   prisma.opportunity.update({ where: { id: opportunity.id }, data: { viewCount: { increment: 1 } } }).catch(() => {});
