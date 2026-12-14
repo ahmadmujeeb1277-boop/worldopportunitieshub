@@ -44,6 +44,9 @@ export default function PrivacyPage() {
         <h2>Cookies and advertising</h2>
         <p>
           We use cookies and similar technologies for basic site functionality and analytics.
+          In Europe, analytics cookies are off until you accept them. In other countries they are
+          on unless you reject them. Our <a href="/cookies">Cookie Policy</a> explains how to
+          change your choice.
           We may also work with third-party advertising vendors, including Google. Google and
           its partners may use cookies or similar technologies to serve ads based on your prior
           visits to this site or other websites. Google&apos;s use of advertising cookies enables

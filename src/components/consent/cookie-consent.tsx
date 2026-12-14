@@ -7,6 +7,7 @@ import {
   CONSENT_COOKIE_MAX_AGE_SECONDS,
   CONSENT_COOKIE_NAME,
   consentToGtagUpdate,
+  currentConsent,
   readConsentCookie,
   serializeConsentCookie,
   type ConsentChoice,
@@ -39,11 +40,8 @@ export function CookieConsent() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const existing = readConsentCookie();
-    if (existing) {
-      setShowBanner(false);
-      setPrefs(existing);
-    }
+    if (readConsentCookie()) setShowBanner(false);
+    setPrefs(currentConsent());
 
     const openSettings = () => dialogRef.current?.showModal();
     window.addEventListener("open-cookie-settings", openSettings);
@@ -83,8 +81,8 @@ export function CookieConsent() {
           <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-sm text-muted-foreground">
               We use cookies for essential site functionality, analytics, and (once approved)
-              advertising. You can accept, reject, or choose exactly which categories to allow.
-              Read our{" "}
+              advertising. In Europe, analytics stays off until you accept. Elsewhere it is on
+              unless you reject it. Advertising cookies always wait for your yes. Read our{" "}
               <Link href="/cookies" className="font-medium text-primary hover:underline">
                 Cookie Policy
               </Link>

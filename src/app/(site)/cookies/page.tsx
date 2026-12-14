@@ -28,7 +28,8 @@ export default function CookiesPage() {
           </li>
           <li>
             <strong>Analytics</strong> — help us understand how visitors use the site, so we can
-            improve it. Off by default; only active if you choose to allow them.
+            improve it. In Europe (including the EU, the UK and Switzerland) they are off until
+            you accept them. In other countries they are on unless you reject them.
           </li>
           <li>
             <strong>Advertising</strong> — used to show ads and measure/personalize them. Off by
@@ -38,7 +39,13 @@ export default function CookiesPage() {
         <p>
           You make this choice the first time you visit, using the banner at the bottom of the
           page, and can change it anytime using the &quot;Cookie Settings&quot; link in the
-          footer.
+          footer. If you reject Analytics, we stop counting your visits and delete the Google
+          Analytics cookies from your browser.
+        </p>
+        <p>
+          We use your browser&apos;s time zone to decide which Analytics rule applies to you. If
+          it doesn&apos;t tell us where you are, we ask first. We also ask first if your browser
+          sends a Global Privacy Control or Do Not Track signal.
         </p>
 
         <h2>Cookies used on this site</h2>
