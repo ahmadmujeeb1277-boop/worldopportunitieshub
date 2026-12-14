@@ -103,17 +103,12 @@ async function loadGoogleFont(family: string, weight: number): Promise<ArrayBuff
   const css = await (
     await fetch(
       `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@${weight}&display=swap`,
-      {
-        headers: {
-          // An old browser UA makes Google serve a plain TTF instead of
-          // WOFF2 -- Satori (what next/og renders with) needs TTF/OTF.
-          "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.36",
-        },
-      },
+      // A non-browser UA gets one full TTF. Browser UAs get per-alphabet
+      // files, and the first one has no Latin letters.
+      { headers: { "User-Agent": "curl/8" } },
     )
   ).text();
-  const match = css.match(/src: url\(([^)]+)\)/);
+  const match = css.match(/src: url\(([^)]+\.ttf)\)/);
   if (!match) throw new Error(`Could not find font file for ${family}`);
   return (await fetch(match[1])).arrayBuffer();
 }
