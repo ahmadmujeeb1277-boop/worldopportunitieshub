@@ -42,6 +42,13 @@ const nextConfig: NextConfig = {
           "/opportunities/scholarship/gates-cambridge-scholarship-202728-at-the-university-of-cambridge-fully-funded",
         permanent: true,
       },
+      {
+        // Google indexed this listing under the "training" type before it was
+        // published under "course" (found via a GSC 404 report).
+        source: "/opportunities/training/google-cybersecurity-professional-certificate-free-online-course",
+        destination: "/opportunities/course/google-cybersecurity-professional-certificate-free-online-course",
+        permanent: true,
+      },
     ];
   },
 };
