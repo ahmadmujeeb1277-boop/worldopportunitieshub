@@ -17,7 +17,7 @@ export function TrustBand() {
     <section className="border-b border-border bg-muted/60 py-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
         <p className="shrink-0 text-center text-sm font-semibold text-muted-foreground sm:text-left">
-          Opportunities verified
+          Opportunities verified{" "}
           <br className="hidden sm:block" />
           from top institutions
         </p>
