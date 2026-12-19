@@ -23,7 +23,7 @@ import {
   fundingTypeLabel,
 } from "@/lib/taxonomy";
 import { formatDeadline, formatDate, isClosed as deadlinePassed } from "@/lib/format";
-import { renderMarkdownWithToc, parseFaqs, stripSiteDisclaimer } from "@/lib/markdown";
+import { renderMarkdownWithToc, parseFaqs, stripSiteDisclaimer, stripMarkdownEmphasis } from "@/lib/markdown";
 import { OpportunityCard } from "@/components/opportunity-card";
 import { ApplyButton } from "@/components/apply-button";
 import { JsonLd } from "@/components/json-ld";
@@ -83,15 +83,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!opportunity) return {};
   const path = `/opportunities/${opportunity.type}/${opportunity.slug}`;
   const isThin = totalWordCount(opportunity) < MIN_INDEXABLE_WORDS;
+  const plainSummary = stripMarkdownEmphasis(opportunity.summary);
   return {
     title: opportunity.title,
-    description: opportunity.summary,
+    description: plainSummary,
     alternates: { canonical: path },
     ...(isThin ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "article",
       title: opportunity.title,
-      description: opportunity.summary,
+      description: plainSummary,
       url: path,
       images: [opportunity.coverImage ?? "/og-default.jpg"],
       publishedTime: opportunity.publishedAt?.toISOString(),
@@ -118,6 +119,8 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
     const counts = await opportunityCountsByType();
     permanentRedirect(counts[type] > 0 ? `/opportunities/${type}` : "/opportunities");
   }
+
+  const plainSummary = stripMarkdownEmphasis(opportunity.summary);
 
   prisma.opportunity.update({ where: { id: opportunity.id }, data: { viewCount: { increment: 1 } } }).catch(() => {});
 
@@ -185,7 +188,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
           "@context": "https://schema.org",
           "@type": "Article",
           headline: opportunity.title,
-          description: opportunity.summary,
+          description: plainSummary,
           author: opportunity.author
             ? {
                 "@type": "Person",
@@ -206,7 +209,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
             "@context": "https://schema.org",
             "@type": "JobPosting",
             title: opportunity.title,
-            description: opportunity.summary,
+            description: plainSummary,
             datePosted: opportunity.publishedAt?.toISOString(),
             validThrough: opportunity.deadline?.toISOString(),
             employmentType: "FULL_TIME",
@@ -303,7 +306,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
           <h1 className="mt-4 font-display text-3xl font-bold text-card-foreground sm:text-4xl">
             {opportunity.title}
           </h1>
-          <p className="mt-3 text-lg text-muted-foreground">{opportunity.summary}</p>
+          <p className="mt-3 text-lg text-muted-foreground">{plainSummary}</p>
 
           <Byline
             author={opportunity.author}

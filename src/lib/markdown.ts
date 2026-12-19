@@ -53,6 +53,17 @@ export function stripSiteDisclaimer(source: string): string {
     .join("\n");
 }
 
+// `summary` is stored and displayed as plain text (cards, meta descriptions,
+// JSON-LD), but some listings were authored with markdown emphasis in it
+// anyway — strip the markers rather than showing literal asterisks.
+export function stripMarkdownEmphasis(text: string): string {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/__(.+?)__/g, "$1")
+    .replace(/\*(.+?)\*/g, "$1")
+    .replace(/_(.+?)_/g, "$1");
+}
+
 export function renderMarkdown(source: string): string {
   const html = marked.parse(normalizeMarkdown(source), { async: false }) as string;
   return DOMPurify.sanitize(html, { ADD_ATTR: ["id"] });

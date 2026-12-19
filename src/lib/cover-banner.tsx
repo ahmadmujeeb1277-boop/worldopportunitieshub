@@ -8,6 +8,7 @@ import { put } from "@vercel/blob";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { opportunityTypeLabel, levelLabel, regionLabel, fundingTypeLabel } from "@/lib/taxonomy";
+import { stripMarkdownEmphasis } from "@/lib/markdown";
 
 const TYPE_QUERY: Record<string, string> = {
   scholarship: "university students campus",
@@ -155,10 +156,15 @@ function buildStats(opportunity: {
 }): { value: string; caption: string }[] {
   const deadlineStat = opportunity.deadline
     ? {
+        // Deadlines are stored as a UTC date with no meaningful time-of-day
+        // component — pinning the format to UTC keeps the banner's date in
+        // sync with the stored value regardless of which machine/timezone
+        // actually renders this image.
         value: new Date(opportunity.deadline).toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
           year: "numeric",
+          timeZone: "UTC",
         }),
         caption: "Deadline",
       }
@@ -224,7 +230,7 @@ export async function generateOpportunityCoverImage(
     const year = opportunity.deadline ? new Date(opportunity.deadline).getFullYear() : null;
     const eyebrow = `${opportunityTypeLabel(opportunity.type).toUpperCase()}${year ? ` · ${year}` : ""}`;
     const title = truncate(opportunity.title, 95);
-    const summary = truncate(opportunity.summary, 90);
+    const summary = truncate(stripMarkdownEmphasis(opportunity.summary), 90);
     const { inter, interBold, playfair } = await getFonts();
 
     const image = new ImageResponse(

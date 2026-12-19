@@ -3,6 +3,7 @@ import { CalendarBlank, MapPin, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import type { Opportunity } from "@prisma/client";
 import { opportunityTypeLabel, regionLabel, fundingTypeLabel } from "@/lib/taxonomy";
 import { formatDate, formatDeadline } from "@/lib/format";
+import { stripMarkdownEmphasis } from "@/lib/markdown";
 import { typeTheme } from "@/lib/type-theme";
 import { StarRating } from "@/components/star-rating";
 import { CardImage } from "./card-image";
@@ -62,7 +63,7 @@ export function OpportunityCard({
           <h3 className="line-clamp-1 font-display text-sm font-semibold leading-snug text-card-foreground group-hover:text-primary">
             {opportunity.title}
           </h3>
-          <p className="line-clamp-1 text-xs text-muted-foreground">{opportunity.summary}</p>
+          <p className="line-clamp-1 text-xs text-muted-foreground">{stripMarkdownEmphasis(opportunity.summary)}</p>
           <RatingBadge avgRating={opportunity.avgRating} reviewCount={opportunity.reviewCount} />
           <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1">
@@ -112,7 +113,7 @@ export function OpportunityCard({
           {opportunity.title}
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{opportunity.summary}</p>
+        <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{stripMarkdownEmphasis(opportunity.summary)}</p>
 
         <RatingBadge avgRating={opportunity.avgRating} reviewCount={opportunity.reviewCount} className="mt-2" />
 
