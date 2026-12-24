@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Editorial Policy",
   alternates: { canonical: "/editorial-policy" },
+  openGraph: { url: "/editorial-policy" },
   description:
     "How WorldOpportunitiesHub researches, verifies, and corrects the scholarships, jobs, grants, and fellowships it publishes.",
 };

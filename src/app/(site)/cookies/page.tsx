@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   alternates: { canonical: "/cookies" },
+  openGraph: { url: "/cookies" },
 };
 
 export default function CookiesPage() {

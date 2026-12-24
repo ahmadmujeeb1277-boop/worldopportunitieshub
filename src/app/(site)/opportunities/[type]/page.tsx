@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: label,
     description: `Browse verified ${label.toLowerCase()} from official sources around the world.`,
     alternates: { canonical: `/opportunities/${type}` },
+    openGraph: { url: `/opportunities/${type}` },
     ...(total === 0 ? { robots: { index: false, follow: true } } : {}),
   };
 }

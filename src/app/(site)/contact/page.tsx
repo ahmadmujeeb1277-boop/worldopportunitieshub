@@ -6,6 +6,7 @@ import { SocialButtons } from "@/components/social-buttons";
 export const metadata: Metadata = {
   title: "Contact Us",
   alternates: { canonical: "/contact" },
+  openGraph: { url: "/contact" },
   description: "Get in touch with the WorldOpportunitiesHub team.",
 };
 

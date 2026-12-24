@@ -7,6 +7,7 @@ import { opportunityCountsByType } from "@/lib/queries";
 export const metadata: Metadata = {
   title: "Sitemap",
   alternates: { canonical: "/sitemap-page" },
+  openGraph: { url: "/sitemap-page" },
   description: "A human-readable map of every section and page on WorldOpportunitiesHub.",
 };
 

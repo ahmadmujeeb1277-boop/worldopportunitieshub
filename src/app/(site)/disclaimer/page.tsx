@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Disclaimer",
   alternates: { canonical: "/disclaimer" },
+  openGraph: { url: "/disclaimer" },
 };
 
 export default function DisclaimerPage() {

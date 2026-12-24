@@ -29,6 +29,7 @@ const SECTIONS = [
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  openGraph: { url: "/" },
 };
 
 export default async function HomePage() {

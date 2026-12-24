@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description:
       author.bio ?? `Opportunities and guides published by ${author.name} on WorldOpportunitiesHub.`,
     alternates: { canonical: `/authors/${author.slug}` },
+    openGraph: { url: `/authors/${author.slug}` },
   };
 }
 
