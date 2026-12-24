@@ -27,6 +27,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/articles`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${base}/newsletter`, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${base}/sitemap-page`, changeFrequency: "monthly", priority: 0.2 },
+    { url: `${base}/privacy`, changeFrequency: "yearly", priority: 0.1 },
+    { url: `${base}/terms`, changeFrequency: "yearly", priority: 0.1 },
+    { url: `${base}/cookies`, changeFrequency: "yearly", priority: 0.1 },
+    { url: `${base}/disclaimer`, changeFrequency: "yearly", priority: 0.1 },
+    { url: `${base}/editorial-policy`, changeFrequency: "yearly", priority: 0.1 },
   ];
 
   const typePages: MetadataRoute.Sitemap = openOpportunityTypes(counts).map((t) => ({
