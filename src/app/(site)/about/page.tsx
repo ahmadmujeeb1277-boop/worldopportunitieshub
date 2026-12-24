@@ -5,7 +5,8 @@ export const metadata: Metadata = {
   title: "About Us",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about" },
-  description: "Learn how WorldOpportunitiesHub curates scholarships, jobs, grants, and fellowships.",
+  description:
+    "Learn how WorldOpportunitiesHub curates scholarships, jobs, grants, fellowships, internships, conferences, courses, and more.",
 };
 
 export default function AboutPage() {
@@ -16,16 +17,19 @@ export default function AboutPage() {
       </h1>
       <p className="mt-5 text-lg text-muted-foreground">
         WorldOpportunitiesHub is an independent information platform that helps students
-        and professionals around the world discover scholarships, jobs, grants, and
-        fellowships — and connects them directly to the official source to apply.
+        and professionals around the world discover scholarships, jobs, grants, fellowships,
+        internships, conferences, courses, and other opportunities — and connects them
+        directly to the official source to apply.
       </p>
 
       <div className="prose prose-neutral mt-10 max-w-none prose-headings:font-display prose-a:text-primary">
         <h2>What we do</h2>
         <p>
-          We research and summarize opportunities from official providers — universities,
-          governments, foundations, UN agencies, and employers — and publish them in a
-          clear, consistent format so you can quickly judge whether you&apos;re eligible.
+          We research and summarize opportunities — scholarships, jobs, grants, fellowships,
+          internships, conferences, courses, competitions, exchanges, trainings, workshops
+          and volunteering programs — from official providers like universities, governments,
+          foundations, UN agencies, and employers, and publish them in a clear, consistent
+          format so you can quickly judge whether you&apos;re eligible.
         </p>
 
         <h2>What we don&apos;t do</h2>
